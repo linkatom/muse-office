@@ -1,0 +1,34 @@
+{
+  "name": "muse-office",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Muse AI 员工卡通工作室 — 圆润Q版写实AI办公室与状态中枢",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:office": "node scripts/build_daily_live.mjs --from-scene && vite build && node scripts/build_office_release.mjs",
+    "check:office": "node scripts/check_daily_workflow.mjs && node scripts/check_desk_tasks.mjs && node scripts/check_handoff_schedule.mjs && node scripts/check_relay_board.mjs",
+    "preview": "vite preview",
+    "start": "node server.mjs",
+    "build:heroes": "node scripts/build_heroes.mjs",
+    "process:models": "node scripts/process_raw_models.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.25.12",
+    "meshoptimizer": "^1.2.0",
+    "sharp": "^0.35.5",
+    "vite": "^6.0.3"
+  }
+}

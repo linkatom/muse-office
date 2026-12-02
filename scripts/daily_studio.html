@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Muse 工作室 · 全景</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#263c34;font:14px/1.55 "DM Sans","Microsoft YaHei UI",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 3vw;border-bottom:1px solid #c8cec1;background:#fcfbf5}
+h1{font-size:21px;margin:0;letter-spacing:.03em}h1 span{font-size:14px;font-weight:450;margin-left:12px;color:#67716a}
+button,select{font:inherit;color:inherit;border:1px solid #bfc8bb;border-radius:7px;background:#fffef8;padding:6px 12px;cursor:pointer}button:hover,select:hover{border-color:#607c69}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #be8741}
+.tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}fieldset{margin:0;padding:0;border:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(16.5rem,22vw,19rem);height:calc(100dvh - 66px);min-height:470px}
+.stage{min-width:0;position:relative;overflow:hidden;background:#e7e2d5}canvas{width:100%;height:100%;display:block;touch-action:none}
+.views{position:absolute;top:16px;left:20px}.views select{background:#fffdf3ec;box-shadow:0 2px 8px #30403413}.hud{position:absolute;bottom:16px;left:20px;background:#fdfcf4eb;border:1px solid #d4d7c9;border-radius:8px;padding:8px 13px;color:#3d5147}
+aside{padding:25px 21px;background:#fbfaf3;border-left:1px solid #c8cec1;overflow:auto}h2{font-size:16px;margin:0 0 13px}.round{font-size:12px;color:#637366;font-weight:500;float:right;margin-top:2px}
+ol{margin:0 0 24px;padding:0;list-style:none}li{padding:5px 0 5px 18px;border-left:2px solid #d4dace;color:#748278;position:relative;margin-left:4px}li::before{content:"";width:7px;height:7px;border-radius:50%;background:#d2d9cc;position:absolute;left:-4.5px;top:13px}li.active{color:#29533f;font-weight:700;border-color:#769782}li.active::before{background:#406f53}
+.crew{padding:18px 0;border-block:1px solid #d4d9ce}.person{display:grid;grid-template-columns:10px 45px 1fr;align-items:center;gap:6px;margin:7px 0}.swatch{width:9px;height:9px;border-radius:50%}.job{color:#617164;font-size:13px}
+.settings{margin-top:18px}.settings label{display:flex;align-items:center;gap:7px}.settings input{accent-color:#395f48}.settings button{margin-top:10px;background:#375e4a;color:white;border-color:#375e4a}.settings button:disabled{display:none}#loading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fcfaf0f2;padding:12px 18px;border-radius:8px;max-width:80%}
+@media(max-width:740px){header{padding:9px 12px;flex-wrap:wrap}h1{font-size:17px}.tools{gap:4px}.tools>*{padding:3px 7px}main{height:auto;min-height:0;display:flex;flex-direction:column}.stage{height:59dvh;min-height:300px}.hud{font-size:12px;bottom:9px;left:10px}.views{top:8px;left:10px}aside{border-left:0;border-top:1px solid #c8cec1;padding:14px 16px}ol{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}li{padding:1px 0 1px 10px}li::before{top:9px}.crew{padding:8px 0}.settings{margin-top:10px}}
+.sidebar-section{border-bottom:1px solid #d4d9ce;margin:0 0 16px;padding:0 0 16px}
+.sidebar-section h2{margin-bottom:8px}.sidebar-section summary,.scene-detail summary{cursor:pointer;font-weight:650;color:#315c47}
+.sidebar-section p{margin:6px 0;overflow-wrap:anywhere}.sidebar-action{display:block;text-align:center;padding:8px 12px;border-radius:7px;background:#375e4a;color:#fffdf5;text-decoration:none;font-weight:650}
+.site-symbols{position:absolute;overflow:hidden;pointer-events:none}
+.sidebar-action:hover{background:#294b39}.sidebar-section a:focus-visible,summary:focus-visible{outline:3px solid #be8741;outline-offset:2px}
+#relay-metrics,#relay-identity{color:#53695e}.seat-choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seat-choices a{padding:3px 9px;border:1px solid #c8cec1;border-radius:5px;color:#315c47;text-decoration:none}.seat-choices [aria-current]{background:#e7ece1;border-color:#8d9e8e;font-weight:650}
+#site-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#site-links a{min-width:0;min-height:55px;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;color:#294239;text-decoration:none;font-size:12px;line-height:1.22;padding:6px 3px;background:#fffdf6;border:1px solid #d5d6c9;border-radius:7px;overflow-wrap:anywhere}
+#site-links a:hover{background:#f1f3e9;border-color:#8ca292}#site-links a svg{width:21px;height:21px;display:block}
+.scene-detail{margin-top:12px}.scene-detail summary{margin-bottom:10px}
+#send-options{margin-top:10px}#send-options[hidden]{display:none}
+#signals button{display:block;width:100%;text-align:left}#signals button+button{background:#fffef8;color:#375e4a}
+#history{margin-top:18px;border-top:1px solid #d4d9ce;padding-top:12px}#history summary{cursor:pointer;font-weight:600}#history p{font-size:13px;margin:6px 0}
+[hidden]{display:none!important}#desk-entry{margin:0 0 14px}#desk-dialog{width:min(460px,92vw);max-height:86dvh;overflow:auto;color:#2e4438;background:#fcfaf2;border:1px solid #c4cabd;border-radius:14px;padding:22px;box-shadow:0 18px 75px #192d2533}#desk-dialog::backdrop{background:#17291f66}#desk-dialog h2{margin:0;font-size:20px}#desk-close{float:right}#desk-dialog label{display:grid;gap:5px;margin:12px 0}#desk-dialog input,#desk-dialog textarea{font:inherit;max-width:100%;border:1px solid #c5cbbb;border-radius:5px;padding:6px;background:#fffef8;color:inherit}#desk-dialog p{overflow-wrap:anywhere}#desk-log p{border-left:2px solid #9bad99;padding-left:9px;margin:7px 0}#desk-files a{display:inline-block;margin:4px 12px 8px 0;color:#265a40}#desk-error{color:#933c2b}#desk-submit{background:#375e4a;color:white}
+</style></head><body><header><h1>Muse 工作室<span>日常工作循环</span></h1><fieldset class="tools" id="tools" disabled>
+<select id="scenario" aria-label="协作模式"><option value="free">自由交接</option><option value="storyboard">三人分镜演练</option><option value="desk">办公室任务</option></select>
+<button id="pause" aria-pressed="false">暂停</button><select id="speed" aria-label="播放速度"><option value="1">原速</option><option value="2" selected>2 倍速</option><option value="4">4 倍速</option><option value="8">8 倍速</option></select><select id="start-role" aria-label="重播时从哪间工位取件"><option value="green">从创作室开始</option><option value="gray">从技术室开始</option><option value="blue">从指挥室开始</option></select><button id="reset">重新开始</button>
+</fieldset></header><main><section class="stage"><canvas id="stage" aria-label="实时工作室，拖动旋转，滚轮缩放。我的办公室大屏可点击打开网站。"></canvas>
+<div class="views"><select id="view" aria-label="观察视角"><option value="all">工作室全景</option><option value="follow">跟随稿件</option><option value="plan">户型俯视</option><option value="entry">从东门入户</option><option value="mural">西墙架构近看</option><option value="portraits">走廊成员挂画</option><optgroup label="办公室"><option value="owner">我的办公室</option><option value="green">创作室</option><option value="blue">指挥室</option><option value="gray">技术室</option><option value="server">机房</option><option value="lounge">会客厅</option></optgroup><optgroup label="近看屏幕"><option value="owner-screen">我的网站大屏</option><option value="green-screen">创作双屏</option><option value="blue-screen">指挥双屏</option><option value="gray-screen">技术双屏</option></optgroup></select>
+<select id="walls" aria-label="墙体显示"><option value="cut">自动剖视</option><option value="full">完整墙体</option></select>
+<select id="pane" aria-label="阅读哪块屏幕" hidden><option value="both">两块屏幕</option><option value="launch">左屏 · 网站宫格</option><option value="page">右屏 · 当前网页</option></select></div>
+<div class="hud" id="notice" role="status">正在搭建工作室…</div><div id="loading">正在载入办公室与角色动作…</div></section>
+<aside>
+<section id="relay-panel" class="sidebar-section" aria-label="协作看板" hidden>
+  <h2>协作看板</h2><p id="relay-identity"></p><a id="relay-open" class="sidebar-action">打开协作看板</a><p id="relay-metrics" role="status"></p>
+  <a id="relay-members" hidden>成员与席位</a>
+  <a id="relay-handoffs">查看任务交接</a>
+  <details id="relay-choices"><summary>切换席位</summary><nav id="relay-seats" class="seat-choices" aria-label="协作席位"></nav></details>
+</section>
+<section class="sidebar-section" aria-labelledby="site-directory"><h2 id="site-directory">网站快捷入口</h2><nav id="site-links" aria-label="网站快捷入口"></nav></section>
+<button id="desk-entry" hidden>打开桌面任务卡</button><details id="scene-detail" class="scene-detail"><summary>三维演练进度</summary>
+<h2><span id="item-title">分镜稿</span> <span class="round" id="round">第 1 轮</span></h2><ol id="steps"><li>取件回到工位</li><li>处理文件</li><li>送往收件人工位</li><li>文件落盘，等送件人让开</li></ol>
+<div class="crew"><h2>工位动态</h2><div class="person"><i class="swatch" style="background:#7b9a77"></i><b>创作</b><span class="job" id="green">创作室</span></div>
+<div class="person"><i class="swatch" style="background:#586f8c"></i><b>指挥</b><span class="job" id="blue">指挥室</span></div>
+<div class="person"><i class="swatch" style="background:#828780"></i><b>技术</b><span class="job" id="gray">技术室</span></div></div>
+<fieldset class="settings" id="events" disabled><label><input type="checkbox" id="auto" checked>自动模拟工位结果</label><label id="send-options" hidden>交给<select id="recipient" aria-label="文件收件人"><option value="green">创作</option><option value="gray">技术</option><option value="blue">指挥</option></select></label><button disabled id="complete">完成修改</button><div id="signals"></div></fieldset>
+<details id="history" hidden open><summary>本次处理记录</summary><div id="history-rows"></div></details>
+</details></aside></main><dialog id="desk-dialog" aria-labelledby="desk-heading"><button id="desk-close">关闭</button><h2 id="desk-heading">桌面任务卡</h2>
+<p id="desk-service" role="status"></p><p id="desk-error" role="alert" hidden></p><button id="desk-retry" hidden>重新连接</button>
+<form id="desk-form" hidden><label>任务来源<select id="desk-source"><option value="owner">我提交</option><option value="green">创作发现我的网络标记</option><option value="gray">技术发现我的网络标记</option><option value="blue">指挥发现我的网络标记</option></select></label>
+<label id="desk-url-row" hidden>已标记的网页（模拟）<input id="desk-url" type="url" maxlength="1800" placeholder="https://"></label>
+<label>任务模板<select id="desk-kind"><option value="brief">通用任务 · 自选动作</option><option value="storyboard">分镜稿 · 制作与复核</option></select></label>
+<label>任务名称<input id="desk-title" required maxlength="100" value="资料整理"></label><label>任务目标<textarea id="desk-goal" required maxlength="2000" rows="2">整理资料，汇报处理结果。</textarea></label>
+<details id="desk-composer"><summary>动作组合</summary><label>初始受理人<select id="desk-recipient"><option value="blue">指挥（默认）</option><option value="gray">技术</option><option value="green">创作</option></select></label><div id="desk-action-rows"></div><button type="button" id="desk-add">添加动作</button><p>最后由当前经办人结办。</p></details>
+<label id="desk-upload-row" hidden>替换内置三镜头样稿（可选）<input id="desk-upload" type="file" accept=".txt,.md,text/plain,text/markdown"></label><button id="desk-submit">提交给指挥</button></form>
+<section id="desk-detail" hidden><h3 id="desk-name"></h3><p id="desk-brief"></p><p id="desk-status"></p><div id="desk-log"></div><div id="desk-files"></div><button id="desk-follow">跟随稿件</button> <button id="desk-new" hidden>派发下一份</button></section><details id="desk-inbox"><summary>收件箱</summary><label>收件人<select id="desk-mail-to"><option value="owner">我</option><option value="blue">指挥</option></select></label><div id="desk-mail-list"></div></details></dialog>
+<style>#desk-composer{margin:14px 0}#desk-action-rows fieldset{border-left:2px solid #bccebe;margin:10px 0;padding-left:10px;display:flex;gap:5px;flex-wrap:wrap}#desk-action-rows input{width:100%}#desk-action-rows select,#desk-action-rows button{padding:3px 6px}#desk-inbox{margin:15px 0 0;border-top:1px solid #c8d1c4;padding-top:8px}#desk-inbox p{font-size:13px}#desk-inbox a{color:#315b45}</style>
+<!--ASSETS--><script type="application/json" id="takes">/*TAKES*/</script><script type="application/json" id="screens">/*SCREENS*/</script><script>/*VIEWER*/</script></body></html>

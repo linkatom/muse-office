@@ -1,0 +1,34 @@
+{
+  "updatedAt": "2026-11-21T02:30:00+08:00",
+  "agents": {
+    "muse-chief": {
+      "status": "coordinating",
+      "summary": "汇总今日抖音 AI 爆款选题与制作进度，待老板拍板",
+      "activeWebCardId": null,
+      "targetNodeId": null,
+      "progress": 85,
+      "input": "抖音点赞收藏清单 (3条)",
+      "output": "今日选题推荐汇总"
+    },
+    "muse-01": {
+      "status": "browsing_web",
+      "summary": "正在刷抖音点赞列表，提取 AI 剪辑与自动化复刻思路",
+      "activeWebCardId": "douyin",
+      "targetNodeId": null,
+      "progress": 60,
+      "input": "老板点赞抖音视频 #AI工作流",
+      "output": "拆解笔记与分镜草稿"
+    },
+    "muse-02": {
+      "status": "operating_pc",
+      "summary": "通过 Agents Anywhere 控制 Node 1 运行 DSH 复刻视频渲染",
+      "activeWebCardId": "agents-anywhere",
+      "targetNodeId": "node-1",
+      "progress": 72,
+      "input": "分镜脚本 v1 + 素材包",
+      "output": "workspace/demo-cut-v1.mp4 (生成中)"
+    }
+  },
+  "tasks": [],
+  "alerts": []
+}

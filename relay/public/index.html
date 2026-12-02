@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Muse 办公室 · 协作看板</title><link rel="stylesheet" href="./board.css?v=20261202"><script defer src="./board.js?v=20261202-templates"></script></head>
+<body><header class="masthead"><div class="wrap bar">
+  <a id="scene" class="brand" href="/scenes/muse-daily.html#all">Muse 工作室 <span>返回全景</span></a>
+  <div class="seat-tools"><span id="identity">协作看板</span>
+    <details class="seat-switch"><summary>切换席位</summary><div aria-label="协作席位">
+      <a href="?seat=owner" data-seat-link="owner">本人</a><a href="?seat=blue" data-seat-link="blue">指挥</a><a href="?seat=gray" data-seat-link="gray">技术</a><a href="?seat=green" data-seat-link="green">创作</a>
+    </div></details>
+  </div>
+</div></header>
+<main class="wrap"><h1 id="board-title">协作看板</h1>
+<form id="entry" hidden><h2>打开席位</h2><label>席位入口或访问码<input name="access" type="password" required autocomplete="off"></label><button>进入看板</button></form>
+<p id="feedback" role="status" aria-live="polite">正在连接看板…</p>
+<div id="workspace" hidden>
+<p id="access-validity" class="access-validity" hidden></p>
+<nav aria-label="看板分区"><a id="seats-link" href="#seats" hidden>席位总览</a><a href="#guide">操作指引</a><a href="#needs">席位需求</a><a href="#inbox">指挥收件箱</a><a href="#tasks">任务进展</a><button id="refresh" type="button">刷新看板</button></nav>
+<section id="handoffs" aria-labelledby="handoffs-title">
+  <div class="section-head"><h2 id="handoffs-title">任务交接</h2></div>
+  <div id="handoff-list" class="handoff-list"></div>
+</section>
+<section id="seats" hidden>
+  <div class="section-head"><h2>成员与席位</h2><button id="add-member" type="button" class="primary" data-open="member-form" hidden>添加成员</button></div>
+  <form id="member-form" hidden>
+    <label>成员名称<input name="name" required maxlength="40" placeholder="例如：资料核对助手"></label>
+    <label>成员类型<select name="provider"><option>Muse</option><option>Dot</option><option>其他</option></select></label>
+    <label>岗位<input name="job" required maxlength="60" placeholder="例如：资料核对"></label>
+    <div class="actions"><button>创建席位并生成邀请</button><button type="button" data-close="member-form">取消</button></div>
+  </form>
+  <p id="member-receipt" class="inline-receipt" aria-live="polite"></p>
+  <article id="member-invitation" hidden>
+    <h3 id="invite-title">成员邀请</h3>
+    <label>专属链接与任务说明<textarea id="invite-message" rows="4" readonly></textarea></label>
+    <div class="actions"><button id="copy-invite" type="button">复制邀请</button><button id="hide-invite" type="button">收起</button></div>
+  </article>
+  <div class="overview-scroll" tabindex="0" role="region" aria-label="席位状态总览表">
+    <table><thead><tr><th scope="col">席位</th><th scope="col">最近活动</th><th scope="col">需求版本</th><th scope="col">已读回执</th></tr></thead>
+      <tbody id="seat-overview"></tbody></table>
+  </div>
+</section>
+<section id="guide" class="guide" aria-labelledby="guide-title">
+  <div><h2 id="guide-title">操作指引</h2><p id="guide-summary"></p><button id="edit-profile" type="button" hidden>设置我的席位</button><ol id="guide-steps"></ol><p id="guide-common"></p></div>
+  <div class="guide-now"><h3>现在处理</h3><div id="guide-now"></div></div>
+</section>
+<section id="needs"><div class="section-head"><h2>席位需求</h2><span id="seat-count"></span></div><div id="needs-list" class="columns"></div><p id="needs-receipt" class="inline-receipt" aria-live="polite"></p></section>
+<section id="inbox"><div class="section-head"><h2 id="inbox-title">指挥收件箱</h2><button type="button" class="primary" data-open="lead-form">投递线索</button></div>
+<form id="lead-form" hidden>
+  <label>线索标题<input name="title" required maxlength="160" placeholder="填写原网页上看到的实际标题"></label>
+  <label>原网页链接<input name="url" type="url" required maxlength="1600" placeholder="打开具体条目后取得的地址"></label>
+  <label>说明（可选）<textarea name="note" maxlength="1500" rows="2" placeholder="从哪里发现、为什么值得关注"></textarea></label>
+  <div class="actions"><button>提交给指挥</button><button type="button" data-close="lead-form">取消</button></div>
+</form><p id="inbox-receipt" class="inline-receipt" aria-live="polite"></p><div id="leads-list" class="stack"></div></section>
+<section id="tasks"><div class="section-head"><h2>任务进展</h2><button type="button" id="new-task" data-open="task-form" hidden>直接派工</button></div>
+<form id="task-form" hidden>
+  <label>派工模板<select id="dispatch-template"><option value="">自定义派工</option></select></label>
+  <label>任务标题<input name="title" required maxlength="160"></label>
+  <label>经办席位<select name="seat" required></select></label>
+  <label>复核席位（可选）<select name="reviewer"><option value="">无需复核</option></select></label>
+  <label>操作网页（如有）<input name="url" type="url" maxlength="1600" placeholder="填写经办人实际要打开的网页"></label>
+  <label>任务要求<textarea name="text" required maxlength="1500" rows="3" placeholder="写清操作目标、范围和步骤"></textarea></label>
+  <label>预期回报<textarea name="expected" maxlength="800" rows="2" placeholder="写清应交付的内容、格式和依据"></textarea></label>
+  <div class="actions"><button>创建任务</button><button type="button" id="save-template">另存为模板</button><button type="button" id="update-template" hidden>更新模板</button><button type="button" id="archive-template" hidden>停用模板</button><button type="button" data-close="task-form">取消</button></div>
+  <p id="template-receipt" class="inline-receipt" aria-live="polite"></p>
+</form>
+<div class="task-filters" role="group" aria-label="任务筛选">
+  <label id="task-filter-label" hidden>任务范围<select id="task-filter"><option value="mine">派给我的</option><option value="all">全部任务</option></select></label>
+  <label id="task-seat-label">经办席位<select id="task-seat"><option value="">全部席位</option></select></label>
+  <label>任务状态<select id="task-status"><option value="">全部状态</option><option value="待处理">待处理</option><option value="处理中">进行中</option><option>待复核</option><option>待修改</option><option>待本人确认</option><option value="需协助">需协助</option><option value="已完成">已完成</option></select></label>
+  <button id="show-help" type="button" class="help-badge" hidden></button>
+</div>
+<p id="tasks-receipt" class="inline-receipt" aria-live="polite"></p>
+<div id="tasks-list" class="stack"></div></section></div></main></body></html>

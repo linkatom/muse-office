@@ -1,0 +1,17 @@
+node_modules/
+dist/
+data/
+.cloudbase/
+workspace/storyboards/
+portal/
+*.log
+*.tmp
+
+# Raw external audio & >20MB Blender study sources (runtime scenes live under public/)
+Lazer Boomerang - Teenage Dreams.flac
+Lazer Boomerang - Teenage Dreams.mp3
+*.blend
+*.blend1
+studies/**/*.zip
+studies/**/preview.html
+studies/**/*.glb

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>窗边办公室 · 实时排演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#393d33;background:#f6f2e9;font:14px system-ui,"Microsoft YaHei UI",sans-serif}
+.page{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer{padding:12px clamp(14px,3vw,42px);display:flex;align-items:center;gap:13px;justify-content:space-between}
+h1{font-size:clamp(18px,2vw,24px);font-weight:650;margin:0}h1 small{display:inline-block;font-weight:450;font-size:13px;color:#657462;margin-left:10px}
+fieldset{display:flex;align-items:center;gap:6px;border:0;margin:0;padding:0;flex-wrap:wrap}button,select{border:1px solid #cfccbd;color:#3e493a;border-radius:7px;padding:6px 10px;background:#fbf9f1;font:inherit;cursor:pointer}
+#send{background:#415c48;color:white;border-color:#415c48}button:disabled{opacity:.55}button:focus-visible,select:focus-visible{outline:3px solid #ad7740}
+main{min-height:0;position:relative;background:#ddd6c8;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fbf9f1ed;padding:12px 20px;border-radius:10px}
+footer{justify-content:flex-start;flex-wrap:wrap;gap:8px 26px}footer span{white-space:nowrap}footer b{margin-right:8px;font-size:12px;letter-spacing:.02em}#total{margin-left:auto;color:#657462;font-size:13px}
+@media(max-width:700px){header{flex-wrap:wrap}header,footer{padding:10px 12px}.page{grid-template-rows:auto minmax(0,1fr) auto}footer{gap:6px 16px}button,select{font-size:12px}h1{font-size:18px}#total{margin-left:0}}
+</style></head><body data-fps="__FPS__"><div class="page">
+<header><h1>窗边办公室<small>送稿与取稿</small></h1>
+<fieldset id="tools" aria-label="排演控制" disabled><button id="send">再送一份</button><button id="pause" aria-pressed="false">暂停</button>
+<select id="speed" aria-label="播放速度"><option value="0.75">0.75 倍速</option><option value="1" selected>正常速度</option><option value="1.25">1.25 倍速</option><option value="1.5">1.5 倍速</option></select>
+<button id="replay">重新排演</button><button id="view" title="拖动旋转，滚轮缩放">复位视角</button></fieldset></header>
+<main><canvas id="room" aria-label="创作者和指挥的实时三维办公室。可拖动旋转、滚轮缩放。"></canvas><span id="loading" role="status">正在搭好办公室…</span></main>
+<footer><span><b>创作者</b><span id="creator"></span></span><span><b>指挥</b><span id="chief"></span></span><span><b>稿件</b><span id="paper"></span></span><span id="total"></span></footer></div>
+<!--ASSETS--><script>/*VIEWER*/</script></body></html>
